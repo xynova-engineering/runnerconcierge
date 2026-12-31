@@ -97,8 +97,49 @@ func TestHasRunningServiceForConfig(t *testing.T) {
 	if hasRunningServiceForConfig(services, "gitlab-runner", configPath+".other") {
 		t.Fatal("accepted service with a different config path")
 	}
+	services[0].Role = service.RoleFixture
+	if !hasRunningServiceForConfig(services, "gitlab-runner", configPath) {
+		t.Fatal("rejected the live test's own running service")
+	}
+	services[0].Role = service.RoleHelper
+	if hasRunningServiceForConfig(services, "gitlab-runner", configPath) {
+		t.Fatal("accepted a helper that does not run gitlab-runner")
+	}
+	services[0].Role = service.RoleSupervisor
 	services[0].ProcessUp = false
 	if hasRunningServiceForConfig(services, "gitlab-runner", configPath) {
 		t.Fatal("accepted a stopped service")
+	}
+}
+
+// slowManager reports its service as running only from the given ListOwnership call on.
+type slowManager struct {
+	service.Manager
+	item  service.Ownership
+	upAt  int
+	calls int
+}
+
+func (m *slowManager) ListOwnership(context.Context) ([]service.Ownership, error) {
+	m.calls++
+	item := m.item
+	item.ProcessUp = m.upAt > 0 && m.calls >= m.upAt
+	return []service.Ownership{item}, nil
+}
+
+func TestWaitForService(t *testing.T) {
+	configPath := filepath.Join(t.TempDir(), "config.toml")
+	item := service.Ownership{ServiceName: "gitlab-runner", ConfigPath: configPath, Role: service.RoleSupervisor}
+
+	slow := &slowManager{item: item, upAt: 3}
+	waitForService(context.Background(), slow, "gitlab-runner", configPath, time.Minute, time.Millisecond)
+	if slow.calls != 3 {
+		t.Fatalf("stopped after %d checks, want 3", slow.calls)
+	}
+
+	never := &slowManager{item: item}
+	waitForService(context.Background(), never, "gitlab-runner", configPath, 20*time.Millisecond, time.Millisecond)
+	if never.calls == 0 {
+		t.Fatal("never checked the service")
 	}
 }

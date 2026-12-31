@@ -141,6 +141,9 @@ func Run(parent context.Context, opts Options) (*State, error) {
 	}
 	res, err := repair.Run(ctx, repairOpts)
 	if err != nil {
+		if res != nil {
+			writeArtifact(res.After, "after-inventory.json")
+		}
 		return st, err
 	}
 	st.Repair = res

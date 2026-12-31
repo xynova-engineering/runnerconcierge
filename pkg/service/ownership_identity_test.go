@@ -12,6 +12,9 @@ func TestClassifyRole(t *testing.T) {
 		{"com.hector.gitlab-runner-docker-cleanup", "launchd", "/bin/bash /cleanup.sh", RoleHelper},
 		{"com.hector.gitlab-runner-docker-cleanup", "launchd", "", RoleHelper},
 		{"runnerconcierge-docker-cleanup", "launchd", "/usr/bin/runnerconcierge cleanup", RoleHelper},
+		{"gitlab-runner", "windows_service", `C:\Links\gitlab-runner.exe run --config C:\cfg.toml`, RoleSupervisor},
+		{"gitlab-runner", "windows_service", `"C:\Program Files\GitLab\gitlab-runner.EXE" run`, RoleSupervisor},
+		{"runnerconcierge-docker-cleanup", "scheduled_task", `C:\bin\runnerconcierge.exe cleanup`, RoleHelper},
 		{"other", "launchd", "", RoleUnknown},
 	}
 	for _, tc := range cases {

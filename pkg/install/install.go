@@ -69,7 +69,7 @@ func (i *Installer) installRunner(ctx context.Context) (string, error) {
 	default:
 		return "", errdefs.New("installRunner", errdefs.CodeUnsupportedOS, "automatic install not supported", nil)
 	}
-	return i.Exec.LookPath(ToolGitLabRunner)
+	return i.lookupInstalled(ToolGitLabRunner)
 }
 
 func (i *Installer) installGlab(ctx context.Context) (string, error) {
@@ -87,7 +87,15 @@ func (i *Installer) installGlab(ctx context.Context) (string, error) {
 	default:
 		return "", errdefs.New("installGlab", errdefs.CodeUnsupportedOS, "automatic install not supported", nil)
 	}
-	return i.Exec.LookPath(ToolGlab)
+	return i.lookupInstalled(ToolGlab)
+}
+
+// lookupInstalled finds a tool that the package manager has just installed.
+func (i *Installer) lookupInstalled(tool string) (string, error) {
+	if err := refreshPath(); err != nil {
+		return "", err
+	}
+	return i.Exec.LookPath(tool)
 }
 
 // LongPathsWindows sets git core.longpaths when on Windows.
