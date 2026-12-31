@@ -201,15 +201,15 @@ func (m *darwinManager) ListOwnership(ctx context.Context) ([]Ownership, error) 
 	if _, err := m.exec.LookPath("brew"); err == nil {
 		info, err := m.exec.Run(ctx, "brew", "services", "list")
 		if err == nil {
-			state, found := parseBrewServiceState(string(info), "gitlab-runner")
-			if found && !hasServiceName(out, "gitlab-runner") {
+			state, found := parseBrewServiceState(string(info), runnerFormula)
+			if found && !hasServiceName(out, runnerFormula) {
 				login, _ := LoginUser(m.exec)
 				cmd := "gitlab-runner run"
 				if bin, err := m.exec.LookPath("gitlab-runner"); err == nil {
 					cmd = bin + " run"
 				}
 				out = append(out, Ownership{
-					ServiceName: "gitlab-runner",
+					ServiceName: runnerFormula,
 					State:       state,
 					LogonUser:   login,
 					Kind:        kindBrewServices,

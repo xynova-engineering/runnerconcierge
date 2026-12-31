@@ -8,6 +8,8 @@ import (
 const (
 	kindBrewServices = "brew_services"
 	brewStateNone    = "none"
+	brewStateUnknown = "unknown"
+	runnerFormula    = "gitlab-runner"
 )
 
 var ansiColour = regexp.MustCompile("\x1b\\[[0-9;]*m")
@@ -21,7 +23,7 @@ func parseBrewServiceState(output, name string) (state string, found bool) {
 			continue
 		}
 		if len(fields) == 1 {
-			return "unknown", true
+			return brewStateUnknown, true
 		}
 		return fields[1], true
 	}
