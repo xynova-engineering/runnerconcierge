@@ -54,9 +54,24 @@ func verifyConfigSnapshots(before configSnapshot) error {
 	return nil
 }
 
+// registeredServices lists runner units the system holds. It leaves out Homebrew's
+// idle entry, which appears as soon as the fixture installs the formula.
+func registeredServices(ctx context.Context, exec gitexec.Exec) ([]service.Ownership, error) {
+	list, err := service.New(exec).ListOwnership(ctx)
+	if err != nil {
+		return nil, err
+	}
+	var out []service.Ownership
+	for _, o := range list {
+		if o.Registered() {
+			out = append(out, o)
+		}
+	}
+	return out, nil
+}
+
 func assertLingerServices(ctx context.Context, exec gitexec.Exec, initialCount int, fixtureServiceName string) error {
-	svc := service.New(exec)
-	list, err := svc.ListOwnership(ctx)
+	list, err := registeredServices(ctx, exec)
 	if err != nil {
 		return err
 	}
@@ -88,8 +103,7 @@ func assertLingerServices(ctx context.Context, exec gitexec.Exec, initialCount i
 }
 
 func countRunnerServices(ctx context.Context, exec gitexec.Exec) (int, error) {
-	svc := service.New(exec)
-	list, err := svc.ListOwnership(ctx)
+	list, err := registeredServices(ctx, exec)
 	if err != nil {
 		return 0, err
 	}
@@ -104,8 +118,7 @@ func countRunnerServices(ctx context.Context, exec gitexec.Exec) (int, error) {
 }
 
 func safetyAbortExisting(ctx context.Context, exec gitexec.Exec, serviceName string) error {
-	svc := service.New(exec)
-	list, err := svc.ListOwnership(ctx)
+	list, err := registeredServices(ctx, exec)
 	if err != nil {
 		return err
 	}

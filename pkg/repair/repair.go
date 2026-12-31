@@ -18,6 +18,11 @@ import (
 	"github.com/behaviorengineering/runnerconcierge/pkg/service"
 )
 
+const (
+	serviceUpTimeout  = 20 * time.Second
+	serviceUpInterval = 500 * time.Millisecond
+)
+
 // Options controls repair execution.
 type Options struct {
 	Exec             gitexec.Exec
@@ -141,6 +146,7 @@ func Run(ctx context.Context, opts Options) (*Result, error) {
 	if err := svcMgr.Start(ctx, service.StartOpts{ServiceName: targetName}); err != nil {
 		return nil, fmt.Errorf("repair: start failed (backup at %s): %w", backup, err)
 	}
+	waitForService(ctx, svcMgr, targetName, cfgPath, serviceUpTimeout, serviceUpInterval)
 	after, err := inventory.Run(ctx, inventory.Options{Exec: opts.Exec, LoginUser: login, ExtraConfigPaths: []string{cfgPath}})
 	if err != nil {
 		return nil, err
@@ -240,12 +246,36 @@ func hasTargetService(services []service.Ownership, targetName string) bool {
 	return false
 }
 
+// waitForService gives a started service time to come up: start returns before
+// the service reports that it runs. The caller's inventory decides the outcome.
+func waitForService(ctx context.Context, mgr service.Manager, targetName, configPath string, timeout, interval time.Duration) {
+	ctx, cancel := context.WithTimeout(ctx, timeout)
+	defer cancel()
+	for {
+		services, err := mgr.ListOwnership(ctx)
+		if err == nil && hasRunningServiceForConfig(services, targetName, configPath) {
+			return
+		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-time.After(interval):
+		}
+	}
+}
+
+// runsRunner reports whether a unit with this role runs gitlab-runner itself.
+// The live test's own service has the fixture role and runs the same command.
+func runsRunner(role string) bool {
+	return role == service.RoleSupervisor || role == service.RoleFixture
+}
+
 func hasRunningServiceForConfig(services []service.Ownership, targetName, configPath string) bool {
 	for _, item := range services {
 		if targetName != "" && !strings.EqualFold(item.ServiceName, targetName) {
 			continue
 		}
-		if item.Role != service.RoleSupervisor || !item.ProcessUp {
+		if !runsRunner(item.Role) || !item.ProcessUp {
 			continue
 		}
 		same, err := samePath(item.ConfigPath, configPath)

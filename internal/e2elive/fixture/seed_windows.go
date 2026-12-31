@@ -5,7 +5,7 @@ package fixture
 import (
 	"context"
 	"crypto/rand"
-	"encoding/hex"
+	"encoding/base64"
 	"fmt"
 	"os"
 	"strings"
@@ -57,12 +57,14 @@ func ensureWindowsPassword(ctx context.Context, exec gitexec.Exec) (string, erro
 	return pw, nil
 }
 
+// randomPassword returns 14 characters: "net user" stops to ask for confirmation
+// above that length. The fixed prefix meets the Windows complexity policy.
 func randomPassword() (string, error) {
-	var b [16]byte
+	var b [8]byte
 	if _, err := rand.Read(b[:]); err != nil {
 		return "", err
 	}
-	return hex.EncodeToString(b[:]), nil
+	return "Rc1!" + base64.RawURLEncoding.EncodeToString(b[:])[:10], nil
 }
 
 func expectedBlockingCodes() []errdefs.Code {

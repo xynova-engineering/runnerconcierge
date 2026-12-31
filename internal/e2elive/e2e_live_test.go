@@ -14,6 +14,7 @@ import (
 
 	"github.com/behaviorengineering/gitvalet/pkg/gitexec"
 	"github.com/behaviorengineering/runnerconcierge/internal/e2elive/fixture"
+	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
 	"github.com/behaviorengineering/runnerconcierge/pkg/inventory"
 )
 
@@ -21,9 +22,6 @@ func TestObserveStatus(t *testing.T) {
 	mode := os.Getenv("E2E_LIVE_MODE")
 	if mode == "repair-prod" && os.Getenv("E2E_LIVE_ALLOW_PROD") != "1" {
 		skipOrFatal(t, "repair-prod requires E2E_LIVE_ALLOW_PROD=1")
-	}
-	if _, err := gitexec.New().LookPath("gitlab-runner"); err != nil {
-		skipOrFatal(t, "gitlab-runner not on PATH")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 	defer cancel()
@@ -33,6 +31,15 @@ func TestObserveStatus(t *testing.T) {
 	}
 	if rep.GOOS == "" {
 		t.Fatal("expected GOOS")
+	}
+	// Status must also work before gitlab-runner is installed, and say so.
+	_, lookErr := gitexec.New().LookPath("gitlab-runner")
+	reported := false
+	for _, f := range rep.Findings {
+		reported = reported || f.Code == errdefs.CodeRunnerBinaryMissing
+	}
+	if missing := lookErr != nil; missing != reported {
+		t.Fatalf("gitlab-runner missing=%v but status reported missing=%v", missing, reported)
 	}
 }
 

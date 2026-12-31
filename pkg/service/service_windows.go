@@ -50,6 +50,9 @@ func (m *windowsManager) Install(ctx context.Context, opts InstallOpts) error {
 	}
 	_ = os.MkdirAll(work, 0o755)
 	domainUser := formatWindowsUser(user)
+	if err := grantServiceLogonRight(domainUser); err != nil {
+		return errdefs.New("service.Install", errdefs.CodeServiceLogon, "could not let the login user log on as a service; run elevated", err)
+	}
 	args := []string{
 		"install",
 		"--user", domainUser,
@@ -63,8 +66,7 @@ func (m *windowsManager) Install(ctx context.Context, opts InstallOpts) error {
 	_, err := m.exec.Run(ctx, bin, args...)
 	if err != nil {
 		if isLogonFailure(err) {
-			_ = grantSeServiceLogonRight(ctx, m.exec, domainUser)
-			return errdefs.New("service.Install", errdefs.CodeServiceLogon, "logon failure (1069); grant SeServiceLogonRight and retry", err)
+			return errdefs.New("service.Install", errdefs.CodeServiceLogon, "logon failure (1069); check the account password", err)
 		}
 		return errdefs.New("service.Install", errdefs.CodeServiceStart, "gitlab-runner install", err)
 	}
@@ -129,12 +131,9 @@ func (m *windowsManager) Uninstall(ctx context.Context, opts UninstallOpts) erro
 	if bin == "" {
 		return errdefs.New("service.Uninstall", errdefs.CodeRunnerBinaryMissing, "gitlab-runner not on PATH", nil)
 	}
-	_, _ = m.exec.Run(ctx, bin, "stop")
-	args := []string{"uninstall"}
-	if strings.TrimSpace(opts.ServiceName) != "" {
-		args = append(args, "--service", strings.TrimSpace(opts.ServiceName))
-	}
-	_, err := m.exec.Run(ctx, bin, args...)
+	// Windows keeps a deleted service until it stops, so stop this one first.
+	_, _ = m.exec.Run(ctx, bin, serviceArgs("stop", opts.ServiceName)...)
+	_, err := m.exec.Run(ctx, bin, serviceArgs("uninstall", opts.ServiceName)...)
 	if err != nil {
 		return errdefs.New("service.Uninstall", errdefs.CodeServiceStart, "gitlab-runner uninstall", err)
 	}
@@ -214,20 +213,6 @@ func windowsDefaultPaths() (config, work string) {
 }
 
 // EnsureSingleProcess stops duplicate managers when possible.
-func grantSeServiceLogonRight(ctx context.Context, exec gitexec.Exec, user string) error {
-	if user == "" {
-		return nil
-	}
-	script := fmt.Sprintf(`
-$u = "%s"
-secedit /export /cfg $env:TEMP\secpol.cfg | Out-Null
-(Get-Content $env:TEMP\secpol.cfg) -replace 'SeServiceLogonRight = .*', ('SeServiceLogonRight = ' + $u) | Set-Content $env:TEMP\secpol.cfg
-secedit /configure /db secedit.sdb /cfg $env:TEMP\secpol.cfg /areas USER_RIGHTS | Out-Null
-`, strings.ReplaceAll(user, `"`, `\"`))
-	_, err := exec.Run(ctx, "powershell", "-NoProfile", "-Command", script)
-	return err
-}
-
 func EnsureSingleProcess(ctx context.Context, exec gitexec.Exec) error {
 	_, _ = exec.Run(ctx, "powershell", "-NoProfile", "-Command", "Get-Process gitlab-runner -ErrorAction SilentlyContinue | Stop-Process -Force")
 	return nil

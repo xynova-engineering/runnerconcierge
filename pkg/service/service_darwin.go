@@ -201,34 +201,24 @@ func (m *darwinManager) ListOwnership(ctx context.Context) ([]Ownership, error) 
 	if _, err := m.exec.LookPath("brew"); err == nil {
 		info, err := m.exec.Run(ctx, "brew", "services", "list")
 		if err == nil {
-			for _, line := range strings.Split(string(info), "\n") {
-				if !strings.Contains(line, "gitlab-runner") {
-					continue
-				}
-				fields := strings.Fields(line)
-				state := "unknown"
-				if len(fields) >= 2 {
-					state = fields[1]
-				}
+			state, found := parseBrewServiceState(string(info), "gitlab-runner")
+			if found && !hasServiceName(out, "gitlab-runner") {
 				login, _ := LoginUser(m.exec)
-				if !hasServiceName(out, "gitlab-runner") {
-					cmd := "gitlab-runner run"
-					if bin, err := m.exec.LookPath("gitlab-runner"); err == nil {
-						cmd = bin + " run"
-					}
-					processUp := strings.EqualFold(state, "started")
-					out = append(out, Ownership{
-						ServiceName: "gitlab-runner",
-						State:       state,
-						LogonUser:   login,
-						Kind:        "brew_services",
-						UnitPath:    "brew",
-						Command:     SanitizeCommand(cmd),
-						MatchReason: MatchReasonBrewFormula,
-						Role:        RoleSupervisor,
-						ProcessUp:   processUp,
-					})
+				cmd := "gitlab-runner run"
+				if bin, err := m.exec.LookPath("gitlab-runner"); err == nil {
+					cmd = bin + " run"
 				}
+				out = append(out, Ownership{
+					ServiceName: "gitlab-runner",
+					State:       state,
+					LogonUser:   login,
+					Kind:        kindBrewServices,
+					UnitPath:    "brew",
+					Command:     SanitizeCommand(cmd),
+					MatchReason: MatchReasonBrewFormula,
+					Role:        RoleSupervisor,
+					ProcessUp:   strings.EqualFold(state, "started"),
+				})
 			}
 		}
 	}
