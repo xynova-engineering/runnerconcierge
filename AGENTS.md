@@ -28,7 +28,7 @@ MUST keep host IDE links pointing at this module's `ai-copilots/` tree. MUST NOT
 
 ## SonarCloud
 
-This repository is scanned by SonarCloud. The SonarCloud organization is `behaviorengineering`. The project key is `behaviorengineering_runnerconcierge`.
+This repository is scanned by SonarCloud. The SonarCloud organization is `xynova-engineering`. The project key is `xynova-engineering_runnerconcierge`.
 
 SonarCloud uses Autoscan (automatic analysis) on `main` and on pull requests. The quality gate requires new-code security rating A.
 
