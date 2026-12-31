@@ -11,8 +11,11 @@ import (
 	"strings"
 )
 
+// sudoPath is absolute so that a different sudo on PATH never gets the password.
+const sudoPath = "/usr/bin/sudo"
+
 func runSudo(ctx context.Context, bin string, args ...string) error {
-	noPass := exec.CommandContext(ctx, "sudo", "-n", bin)
+	noPass := exec.CommandContext(ctx, sudoPath, "-n", bin)
 	noPass.Args = append(noPass.Args, args...)
 	if err := noPass.Run(); err == nil {
 		return nil
@@ -21,7 +24,7 @@ func runSudo(ctx context.Context, bin string, args ...string) error {
 	if pw == "" {
 		return ErrSkipped
 	}
-	cmd := exec.CommandContext(ctx, "sudo", "-S", bin)
+	cmd := exec.CommandContext(ctx, sudoPath, "-S", bin)
 	cmd.Args = append(cmd.Args, args...)
 	cmd.Stdin = strings.NewReader(pw + "\n")
 	var stderr bytes.Buffer

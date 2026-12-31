@@ -19,19 +19,13 @@ permissions:
 jobs:
   e2e-live:
     name: e2e-live (${{ matrix.os }})
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ matrix.os }}-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: windows
-            runner: windows-latest
-          - os: macos
-            runner: macos-latest
-    if: >-
-      github.event.inputs.os == 'both' ||
-      github.event.inputs.os == matrix.os
+        # A job-level "if" cannot read matrix, so the input picks the list here.
+        os: ${{ fromJSON(inputs.os == 'both' && '["windows","macos"]' || format('["{0}"]', inputs.os)) }}
     steps:
       - uses: actions/checkout@v5
 
