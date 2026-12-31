@@ -47,7 +47,7 @@ On a machine that already has a gitlab-runner service, the fixture uses an **iso
 
 GitHub Actions: run the **e2e-live** workflow manually (`workflow_dispatch`) on `windows-latest` / `macos-latest`. The workflow only runs `go tool task e2e-live`; all install/repair logic is Go in `internal/e2elive/fixture`.
 
-Observe-only inventory (no fixture):
+Observe-only inventory (no fixture; also passes when gitlab-runner is not installed):
 
 ```bash
 go tool task e2e-live

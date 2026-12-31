@@ -1,7 +1,6 @@
 package service
 
 import (
-	"path/filepath"
 	"strings"
 
 	"github.com/behaviorengineering/runnerconcierge/pkg/cleanup"
@@ -66,7 +65,7 @@ func commandInvokesRunnerconciergeCleanup(command string) bool {
 	parts := strings.Fields(command)
 	for i, part := range parts {
 		part = strings.Trim(part, `"'`)
-		if filepath.Base(part) != "runnerconcierge" {
+		if commandName(part) != "runnerconcierge" {
 			continue
 		}
 		if i+1 < len(parts) && strings.Trim(parts[i+1], `"'`) == "cleanup" {
@@ -83,11 +82,20 @@ func commandInvokesGitLabRunner(command string) bool {
 	}
 	for _, part := range strings.Fields(command) {
 		part = strings.Trim(part, `"'`)
-		if filepath.Base(part) == "gitlab-runner" {
+		if commandName(part) == "gitlab-runner" {
 			return true
 		}
 	}
 	return false
+}
+
+// commandName returns the program name from a macOS or Windows path, without ".exe".
+func commandName(path string) string {
+	name := path[strings.LastIndexAny(path, `/\`)+1:]
+	if ext := len(name) - len(".exe"); ext > 0 && strings.EqualFold(name[ext:], ".exe") {
+		name = name[:ext]
+	}
+	return name
 }
 
 // SanitizeCommand redacts secrets in a command line for display.

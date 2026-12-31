@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"strings"
 
 	"github.com/behaviorengineering/gitvalet/pkg/gitexec"
 )
@@ -59,6 +60,15 @@ type Manager interface {
 	Status(ctx context.Context) (string, error)
 	Uninstall(ctx context.Context, opts UninstallOpts) error
 	ListOwnership(ctx context.Context) ([]Ownership, error)
+}
+
+// serviceArgs builds gitlab-runner arguments for verb, scoped to a named service when given.
+func serviceArgs(verb, serviceName string) []string {
+	args := []string{verb}
+	if name := strings.TrimSpace(serviceName); name != "" {
+		args = append(args, "--service", name)
+	}
+	return args
 }
 
 // New returns a platform manager.
