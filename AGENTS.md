@@ -18,7 +18,7 @@ First commit in a clone: `go tool task hooks-install` (Lefthook).
 Resolve this module when it is only a Go dependency:
 
 ```bash
-go list -m -f '{{.Dir}}' github.com/behaviorengineering/runnerconcierge
+go list -m -f '{{.Dir}}' github.com/xynova-engineering/runnerconcierge
 ```
 
 MUST keep host IDE links pointing at this module's `.agents/` tree. MUST NOT copy skill bodies into a host unless links fail and the user approves copy fallback.

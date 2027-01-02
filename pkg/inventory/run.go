@@ -8,9 +8,9 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/detect"
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
-	"github.com/behaviorengineering/runnerconcierge/pkg/service"
+	"github.com/xynova-engineering/runnerconcierge/pkg/detect"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/runnerconcierge/pkg/service"
 )
 
 // Run collects a machine inventory report.

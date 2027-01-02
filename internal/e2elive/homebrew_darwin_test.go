@@ -13,10 +13,10 @@ import (
 	"time"
 
 	"github.com/behaviorengineering/gitvalet/pkg/gitexec"
-	"github.com/behaviorengineering/runnerconcierge/internal/e2elive/fixture"
-	"github.com/behaviorengineering/runnerconcierge/pkg/install"
-	"github.com/behaviorengineering/runnerconcierge/pkg/repair"
-	"github.com/behaviorengineering/runnerconcierge/pkg/service"
+	"github.com/xynova-engineering/runnerconcierge/internal/e2elive/fixture"
+	"github.com/xynova-engineering/runnerconcierge/pkg/install"
+	"github.com/xynova-engineering/runnerconcierge/pkg/repair"
+	"github.com/xynova-engineering/runnerconcierge/pkg/service"
 )
 
 // TestHomebrewRepair repairs a runner that Homebrew manages. Homebrew's service always

@@ -11,7 +11,7 @@ import (
 	"strings"
 
 	"github.com/behaviorengineering/gitvalet/pkg/gitexec"
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
 )
 
 func seedBadService(ctx context.Context, exec gitexec.Exec, st *State) error {

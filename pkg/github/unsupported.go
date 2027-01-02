@@ -1,6 +1,6 @@
 package github
 
-import "github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
+import "github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
 
 // Unsupported reports that a GitHub Actions verb is not implemented yet.
 func Unsupported(verb string) error {

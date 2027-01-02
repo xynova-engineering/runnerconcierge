@@ -3,8 +3,8 @@ package service
 import (
 	"strings"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/cleanup"
-	"github.com/behaviorengineering/runnerconcierge/pkg/redact"
+	"github.com/xynova-engineering/runnerconcierge/pkg/cleanup"
+	"github.com/xynova-engineering/runnerconcierge/pkg/redact"
 )
 
 // Role classifies a discovered service unit.

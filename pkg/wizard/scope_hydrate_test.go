@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/behaviorengineering/runnerconcierge/internal/config"
-	"github.com/behaviorengineering/runnerconcierge/pkg/state"
+	"github.com/xynova-engineering/runnerconcierge/internal/config"
+	"github.com/xynova-engineering/runnerconcierge/pkg/state"
 )
 
 type scopeHydrateExec struct{}

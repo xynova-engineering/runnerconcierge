@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/service"
+	"github.com/xynova-engineering/runnerconcierge/pkg/service"
 )
 
 func TestFormatInspectBody_serviceOnlyOmitsName(t *testing.T) {

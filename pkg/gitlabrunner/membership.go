@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
 )
 
 // EnsureCanCreateRunner verifies the user has Maintainer+ on the target group or project.

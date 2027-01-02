@@ -6,7 +6,7 @@ import (
 	"context"
 
 	"github.com/behaviorengineering/gitvalet/pkg/gitexec"
-	"github.com/behaviorengineering/runnerconcierge/pkg/service"
+	"github.com/xynova-engineering/runnerconcierge/pkg/service"
 )
 
 func uninstallFixtureService(ctx context.Context, exec gitexec.Exec, st *State) error {

@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/behaviorengineering/gitvalet/pkg/gitexec"
-	"github.com/behaviorengineering/runnerconcierge/pkg/service"
+	"github.com/xynova-engineering/runnerconcierge/pkg/service"
 )
 
 type seqExec struct {

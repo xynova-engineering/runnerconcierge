@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/behaviorengineering/operatorconfig/pkg/operatorconfig"
-	"github.com/behaviorengineering/runnerconcierge/internal/config"
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
-	"github.com/behaviorengineering/runnerconcierge/pkg/gitlabrunner"
-	"github.com/behaviorengineering/runnerconcierge/pkg/state"
+	"github.com/xynova-engineering/operatorconfig/pkg/operatorconfig"
+	"github.com/xynova-engineering/runnerconcierge/internal/config"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/runnerconcierge/pkg/gitlabrunner"
+	"github.com/xynova-engineering/runnerconcierge/pkg/state"
 )
 
 // createRunnerFunc creates a GitLab runner and returns id + glrt.

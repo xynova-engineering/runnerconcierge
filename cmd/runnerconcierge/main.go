@@ -7,8 +7,8 @@ import (
 
 	"github.com/behaviorengineering/olly/pkg/dump"
 	"github.com/behaviorengineering/olly/pkg/olly"
-	"github.com/behaviorengineering/runnerconcierge/internal/cli"
-	"github.com/behaviorengineering/runnerconcierge/internal/config"
+	"github.com/xynova-engineering/runnerconcierge/internal/cli"
+	"github.com/xynova-engineering/runnerconcierge/internal/config"
 )
 
 var buildVersion string

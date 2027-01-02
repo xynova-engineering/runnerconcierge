@@ -1,6 +1,6 @@
 package forge
 
-import "github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
+import "github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
 
 // Shared action verbs. Each forge implements these with its own workflow.
 const (

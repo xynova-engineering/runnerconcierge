@@ -5,7 +5,7 @@ package fixture
 import (
 	"errors"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
 )
 
 // ErrSkipped means the fixture did not run (environment not ready); not a failure unless E2E_LIVE_REQUIRE=1.

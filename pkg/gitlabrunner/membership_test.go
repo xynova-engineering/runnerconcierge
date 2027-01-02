@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
 )
 
 type membershipFakeExec struct{}

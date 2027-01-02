@@ -2,7 +2,7 @@
 
 Interactive Go CLI that installs, registers, and starts GitLab self-hosted runners on macOS and Windows under the login user (not LocalSystem).
 
-Module: `github.com/behaviorengineering/runnerconcierge`
+Module: `github.com/xynova-engineering/runnerconcierge`
 
 ## Quick start
 

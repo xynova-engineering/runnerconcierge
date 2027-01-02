@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/gitlabrunner"
-	"github.com/behaviorengineering/runnerconcierge/pkg/prompt"
-	"github.com/behaviorengineering/runnerconcierge/pkg/state"
+	"github.com/xynova-engineering/runnerconcierge/pkg/gitlabrunner"
+	"github.com/xynova-engineering/runnerconcierge/pkg/prompt"
+	"github.com/xynova-engineering/runnerconcierge/pkg/state"
 )
 
 const (

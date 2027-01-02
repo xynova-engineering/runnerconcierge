@@ -3,8 +3,8 @@ package concierge
 import (
 	"context"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/preset"
-	"github.com/behaviorengineering/runnerconcierge/pkg/wizard"
+	"github.com/xynova-engineering/runnerconcierge/pkg/preset"
+	"github.com/xynova-engineering/runnerconcierge/pkg/wizard"
 )
 
 // Options mirrors wizard.Options for host presets.

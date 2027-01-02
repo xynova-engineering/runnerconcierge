@@ -6,8 +6,8 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/behaviorengineering/operatorconfig/pkg/operatorconfig"
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/operatorconfig/pkg/operatorconfig"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
 )
 
 const (

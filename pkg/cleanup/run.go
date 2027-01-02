@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
 )
 
 // Run removes stale GitLab docker-executor containers and dangling runner-* volumes.
