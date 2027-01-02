@@ -63,14 +63,43 @@ jobs:
           ./runnerconcierge help
           ./runnerconcierge version
 
+  # Code tagged for Windows or macOS is invisible to the Ubuntu job. The live
+  # test, which installs services, stays a manual run in e2e-live.yml.
+  platform:
+    name: platform (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows, macos]
+    env:
+      GOWORK: off
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.27.0"
+          cache: true
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: go vet (live test code)
+        run: go vet -tags=e2e_live ./internal/e2elive/...
+
+      - name: go test
+        run: go test -count=1 ./...
+
   quality:
     name: quality
     runs-on: ubuntu-latest
-    needs: checks
+    needs: [checks, platform]
     if: always()
     steps:
       - name: Require checks success
         run: |
-          if [ "${{ needs.checks.result }}" != "success" ]; then
+          if [ "${{ needs.checks.result }}" != "success" ] || [ "${{ needs.platform.result }}" != "success" ]; then
             exit 1
           fi
