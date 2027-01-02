@@ -84,12 +84,17 @@ func Run(ctx context.Context, opts Options) (*Result, error) {
 	if err != nil && !isUnsupported(err) {
 		return nil, err
 	}
-	targetName, useBrew := resolveTarget(opts, services, before)
+	targetName, useBrew := resolveTarget(opts, services)
 	if len(services) > 1 && strings.TrimSpace(opts.ServiceName) == "" && targetName == "" {
 		return nil, fmt.Errorf("repair: multiple gitlab-runner services found; pass --service NAME")
 	}
 	if needsElevation(before, opts.ConfigPath) && !inventoryHasElevated(before) {
 		return nil, errdefs.New("repair.Run", errdefs.CodeElevationRequired, "elevation required to repair this service", nil)
+	}
+	if useBrew {
+		if err := checkHomebrewConfig(opts); err != nil {
+			return nil, err
+		}
 	}
 	backup, err := snapshotConfig(opts.ConfigPath)
 	if err != nil {
@@ -115,12 +120,16 @@ func Run(ctx context.Context, opts Options) (*Result, error) {
 		BinaryPath:  bin,
 		ConfigPath:  cfgPath,
 		ServiceName: targetName,
-		UseBrew:     useBrew || opts.UseBrewServices,
+		UseBrew:     isHomebrewTarget(services, targetName),
 	}
 	if hasTargetService(services, targetName) {
 		if err := svcMgr.Uninstall(ctx, un); err != nil {
 			return nil, err
 		}
+	}
+	if useBrew && !un.UseBrew {
+		// The runner moves to Homebrew's service, which has its own name.
+		targetName = service.HomebrewServiceName
 	}
 	winUser := login
 	if runtime.GOOS == "windows" {
@@ -139,11 +148,11 @@ func Run(ctx context.Context, opts Options) (*Result, error) {
 		ServiceName:      targetName,
 		WindowsUser:      winUser,
 		WindowsPassword:  opts.WindowsPassword,
-		UseBrewServices:  useBrew || opts.UseBrewServices,
+		UseBrewServices:  useBrew,
 	}); err != nil {
 		return nil, fmt.Errorf("repair: install failed (backup at %s): %w", backup, err)
 	}
-	if err := svcMgr.Start(ctx, service.StartOpts{ServiceName: targetName}); err != nil {
+	if err := svcMgr.Start(ctx, service.StartOpts{ServiceName: targetName, UseBrew: useBrew}); err != nil {
 		return nil, fmt.Errorf("repair: start failed (backup at %s): %w", backup, err)
 	}
 	waitForService(ctx, svcMgr, targetName, cfgPath, serviceUpTimeout, serviceUpInterval)
@@ -246,6 +255,16 @@ func hasTargetService(services []service.Ownership, targetName string) bool {
 	return false
 }
 
+// isHomebrewTarget reports whether the named service is the one Homebrew manages now.
+func isHomebrewTarget(services []service.Ownership, targetName string) bool {
+	for _, item := range services {
+		if strings.EqualFold(item.ServiceName, targetName) {
+			return item.IsHomebrew()
+		}
+	}
+	return false
+}
+
 // waitForService gives a started service time to come up: start returns before
 // the service reports that it runs. The caller's inventory decides the outcome.
 func waitForService(ctx context.Context, mgr service.Manager, targetName, configPath string, timeout, interval time.Duration) {
@@ -286,19 +305,43 @@ func hasRunningServiceForConfig(services []service.Ownership, targetName, config
 	return false
 }
 
-func resolveTarget(opts Options, services []service.Ownership, before *inventory.Report) (string, bool) {
-	if strings.TrimSpace(opts.ServiceName) != "" {
-		return strings.TrimSpace(opts.ServiceName), opts.UseBrewServices
+// resolveTarget names the service to repair and reports whether Homebrew manages it.
+func resolveTarget(opts Options, services []service.Ownership) (string, bool) {
+	if name := strings.TrimSpace(opts.ServiceName); name != "" {
+		for _, s := range services {
+			if strings.EqualFold(s.ServiceName, name) {
+				// Homebrew's idle entry has the same name as gitlab-runner's own default service.
+				return name, opts.UseBrewServices || (s.IsHomebrew() && s.Registered())
+			}
+		}
+		return name, opts.UseBrewServices
 	}
 	for _, s := range services {
 		if s.ConfigPath == opts.ConfigPath || strings.TrimSpace(s.ConfigPath) == "" {
-			return s.ServiceName, s.Kind == "brew_services"
+			return s.ServiceName, opts.UseBrewServices || s.IsHomebrew()
 		}
 	}
 	if len(services) == 1 {
-		return services[0].ServiceName, services[0].Kind == "brew_services"
+		return services[0].ServiceName, opts.UseBrewServices || services[0].IsHomebrew()
 	}
 	return "", opts.UseBrewServices
+}
+
+// checkHomebrewConfig refuses a config that Homebrew's service would never read: its
+// command has no --config, so it always runs the login user's own config.
+func checkHomebrewConfig(opts Options) error {
+	if opts.MoveConfigToUser && service.IsSystemConfigPath(opts.ConfigPath) {
+		return nil
+	}
+	userConfig, _, _ := service.DefaultPaths()
+	same, err := samePath(opts.ConfigPath, userConfig)
+	if err != nil {
+		return err
+	}
+	if !same {
+		return fmt.Errorf("repair: Homebrew runs gitlab-runner with %s, not %s; pass --service NAME to give this config its own service", userConfig, opts.ConfigPath)
+	}
+	return nil
 }
 
 func needsElevation(before *inventory.Report, configPath string) bool {

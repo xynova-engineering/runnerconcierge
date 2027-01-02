@@ -14,10 +14,11 @@ import (
 func darwinLaunchdOwnerships(ctx context.Context, exec gitexec.Exec) []Ownership {
 	var out []Ownership
 	login, _ := LoginUser(exec)
+	userConfig, _, _ := DefaultPaths()
 	for _, dir := range []string{
 		filepath.Join(userHome(), "Library", "LaunchAgents"),
 		"/Library/LaunchAgents",
-		"/Library/LaunchDaemons",
+		systemLaunchDaemons,
 	} {
 		entries, err := os.ReadDir(dir)
 		if err != nil {
@@ -43,17 +44,20 @@ func darwinLaunchdOwnerships(ctx context.Context, exec gitexec.Exec) []Ownership
 			}
 			cmd := SanitizeCommand(joinArgv(parsed.Argv))
 			logon := login
-			if strings.HasPrefix(dir, "/Library/LaunchDaemons") {
+			if dir == systemLaunchDaemons {
 				logon = "root"
 			}
 			state, processUp := launchdStateAndProcess(ctx, exec, name)
-			role := ClassifyRole(name, "launchd", cmd)
+			role := ClassifyRole(name, kindLaunchd, cmd)
+			if cfg == "" && role == RoleSupervisor {
+				cfg = launchdDefaultConfig(dir, userConfig)
+			}
 			out = append(out, Ownership{
 				ServiceName: name,
 				State:       state,
 				LogonUser:   logon,
 				ConfigPath:  cfg,
-				Kind:        "launchd",
+				Kind:        kindLaunchd,
 				UnitPath:    path,
 				Command:     cmd,
 				MatchReason: MatchReasonForLaunchd(name),
@@ -86,24 +90,9 @@ func configPathFromPlistLegacy(data []byte) string {
 func launchdStateAndProcess(ctx context.Context, exec gitexec.Exec, label string) (state string, processUp bool) {
 	out, err := exec.Run(ctx, "launchctl", "list")
 	if err != nil {
-		return "unknown", false
+		return stateUnknown, false
 	}
-	for _, line := range strings.Split(string(out), "\n") {
-		if !strings.Contains(line, label) {
-			continue
-		}
-		fields := strings.Fields(line)
-		if len(fields) >= 2 {
-			pid := fields[0]
-			processUp = pid != "-" && pid != "0"
-			if fields[1] != "-" {
-				return "running", processUp
-			}
-			return "stopped", processUp
-		}
-		return "stopped", false
-	}
-	return "unknown", false
+	return parseLaunchctlList(string(out), label)
 }
 
 func userHome() string {

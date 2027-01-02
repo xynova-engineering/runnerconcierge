@@ -47,3 +47,16 @@ func TestDarwinStop_namedService(t *testing.T) {
 		t.Fatalf("argv %v", exec.last)
 	}
 }
+
+func TestDarwinUninstall_useBrewStopsOnly(t *testing.T) {
+	exec := &argvExec{}
+	m := newPlatformManager(exec).(*darwinManager)
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if err := m.Uninstall(ctx, UninstallOpts{ServiceName: "sh.brew.gitlab-runner", UseBrew: true}); err != nil {
+		t.Fatal(err)
+	}
+	if got := strings.Join(exec.last, " "); got != "brew services stop gitlab-runner" {
+		t.Fatalf("last command %q", got)
+	}
+}
