@@ -5,11 +5,12 @@ import (
 	"strings"
 )
 
+// HomebrewServiceName is the name of the runner in `brew services`.
+const HomebrewServiceName = "gitlab-runner"
+
 const (
 	kindBrewServices = "brew_services"
 	brewStateNone    = "none"
-	brewStateUnknown = "unknown"
-	runnerFormula    = "gitlab-runner"
 )
 
 var ansiColour = regexp.MustCompile("\x1b\\[[0-9;]*m")
@@ -23,7 +24,7 @@ func parseBrewServiceState(output, name string) (state string, found bool) {
 			continue
 		}
 		if len(fields) == 1 {
-			return brewStateUnknown, true
+			return stateUnknown, true
 		}
 		return fields[1], true
 	}

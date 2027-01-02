@@ -112,7 +112,8 @@ func darwinStopBenign(err error) bool {
 	}
 	msg := strings.ToLower(err.Error())
 	return strings.Contains(msg, "not installed") || strings.Contains(msg, "not running") ||
-		strings.Contains(msg, "no such file") || strings.Contains(msg, "already stopped")
+		strings.Contains(msg, "no such file") || strings.Contains(msg, "already stopped") ||
+		strings.Contains(msg, "not started")
 }
 
 func (m *darwinManager) Status(ctx context.Context) (string, error) {
@@ -129,9 +130,11 @@ func (m *darwinManager) Uninstall(ctx context.Context, opts UninstallOpts) error
 	}
 	if opts.UseBrew {
 		_, err := m.exec.Run(ctx, "brew", "services", "stop", "gitlab-runner")
-		if err != nil {
+		if err != nil && !darwinStopBenign(err) {
 			return errdefs.New("service.Uninstall", errdefs.CodeServiceStart, "brew services stop", err)
 		}
+		// Homebrew removes the unit it wrote; gitlab-runner has none to uninstall.
+		return nil
 	}
 	bin := opts.BinaryPath
 	if bin == "" {
@@ -201,17 +204,19 @@ func (m *darwinManager) ListOwnership(ctx context.Context) ([]Ownership, error) 
 	if _, err := m.exec.LookPath("brew"); err == nil {
 		info, err := m.exec.Run(ctx, "brew", "services", "list")
 		if err == nil {
-			state, found := parseBrewServiceState(string(info), runnerFormula)
-			if found && !hasServiceName(out, runnerFormula) {
+			state, found := parseBrewServiceState(string(info), HomebrewServiceName)
+			if found && !hasServiceName(out, HomebrewServiceName) {
 				login, _ := LoginUser(m.exec)
+				userConfig, _, _ := DefaultPaths()
 				cmd := "gitlab-runner run"
 				if bin, err := m.exec.LookPath("gitlab-runner"); err == nil {
 					cmd = bin + " run"
 				}
 				out = append(out, Ownership{
-					ServiceName: runnerFormula,
+					ServiceName: HomebrewServiceName,
 					State:       state,
 					LogonUser:   login,
+					ConfigPath:  userConfig,
 					Kind:        kindBrewServices,
 					UnitPath:    "brew",
 					Command:     SanitizeCommand(cmd),
@@ -234,10 +239,10 @@ func (m *darwinManager) ListOwnership(ctx context.Context) ([]Ownership, error) 
 				State:       stLower,
 				LogonUser:   firstNonEmpty(procUser, login),
 				ConfigPath:  cfg,
-				Kind:        "launchd",
+				Kind:        kindLaunchd,
 				MatchReason: MatchReasonLaunchdLabel,
 				Role:        RoleSupervisor,
-				ProcessUp:   stLower == "running",
+				ProcessUp:   stLower == stateRunning,
 			})
 		}
 	}
@@ -269,12 +274,12 @@ func dedupeOwnership(list []Ownership) []Ownership {
 func classifyDarwinStatus(status string) string {
 	lower := strings.ToLower(status)
 	if strings.Contains(lower, "is running") {
-		return "running"
+		return stateRunning
 	}
 	if strings.Contains(lower, "not installed") {
 		return "stopped"
 	}
-	return "unknown"
+	return stateUnknown
 }
 
 func darwinProcessUser(ctx context.Context, exec gitexec.Exec) string {

@@ -143,3 +143,59 @@ func TestWaitForService(t *testing.T) {
 		t.Fatal("never checked the service")
 	}
 }
+
+func TestResolveTargetHomebrew(t *testing.T) {
+	const userConfig, otherConfig = "/u/.gitlab-runner/config.toml", "/u/other.toml"
+	unit := service.Ownership{ServiceName: "sh.brew.gitlab-runner", Kind: "launchd", ConfigPath: userConfig}
+	formula := service.Ownership{ServiceName: "gitlab-runner", Kind: "brew_services", State: "started", ConfigPath: userConfig}
+	idle := formula
+	idle.State = "none"
+	own := service.Ownership{ServiceName: "my-gitlab-runner", Kind: "launchd", ConfigPath: otherConfig}
+
+	tests := []struct {
+		name     string
+		opts     Options
+		services []service.Ownership
+		want     string
+		wantBrew bool
+	}{
+		{"found by config", Options{ConfigPath: userConfig}, []service.Ownership{unit, formula}, "sh.brew.gitlab-runner", true},
+		{"unit by name", Options{ServiceName: "sh.brew.gitlab-runner"}, []service.Ownership{unit, formula}, "sh.brew.gitlab-runner", true},
+		{"formula by name", Options{ServiceName: "gitlab-runner"}, []service.Ownership{unit, formula}, "gitlab-runner", true},
+		{"idle formula shares the default name", Options{ServiceName: "gitlab-runner"}, []service.Ownership{idle}, "gitlab-runner", false},
+		{"own service beside Homebrew", Options{ConfigPath: otherConfig}, []service.Ownership{unit, formula, own}, "my-gitlab-runner", false},
+		{"new named service", Options{ServiceName: "new"}, []service.Ownership{unit, formula}, "new", false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, brew := resolveTarget(tt.opts, tt.services)
+			if got != tt.want || brew != tt.wantBrew {
+				t.Fatalf("got %q brew=%v, want %q brew=%v", got, brew, tt.want, tt.wantBrew)
+			}
+		})
+	}
+}
+
+func TestCheckHomebrewConfig(t *testing.T) {
+	userConfig, _, _ := service.DefaultPaths()
+	if err := checkHomebrewConfig(Options{ConfigPath: userConfig}); err != nil {
+		t.Fatalf("refused the config Homebrew uses: %v", err)
+	}
+	if err := checkHomebrewConfig(Options{ConfigPath: filepath.Join(t.TempDir(), "config.toml")}); err == nil {
+		t.Fatal("accepted a config Homebrew never reads")
+	}
+}
+
+func TestIsHomebrewTarget(t *testing.T) {
+	services := []service.Ownership{
+		{ServiceName: "my-gitlab-runner", Kind: "launchd"},
+		{ServiceName: "gitlab-runner", Kind: "brew_services"},
+	}
+	// Moving my-gitlab-runner to Homebrew must uninstall its own unit, not Homebrew's.
+	if isHomebrewTarget(services, "my-gitlab-runner") || isHomebrewTarget(services, "missing") {
+		t.Fatal("took another service for Homebrew's")
+	}
+	if !isHomebrewTarget(services, "gitlab-runner") {
+		t.Fatal("did not recognise Homebrew's service")
+	}
+}
