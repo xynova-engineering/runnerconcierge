@@ -28,7 +28,7 @@ Day-2 inventory (manual installs, wrong service user):
 ./bin/runnerconcierge cleanup install --yes
 ```
 
-Live E2E (maintainers; macOS/Windows only; not part of Ubuntu PR CI):
+Live E2E (maintainers; macOS/Windows only; not part of PR CI, which runs the unit tests on Ubuntu, Windows and macOS):
 
 Local-first (fixture install → status smell → repair → dispose; **no GitLab register**):
 
