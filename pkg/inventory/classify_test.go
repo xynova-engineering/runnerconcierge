@@ -4,8 +4,8 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
-	"github.com/behaviorengineering/runnerconcierge/pkg/service"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/runnerconcierge/pkg/service"
 )
 
 func TestClassifyWindowsLocalSystem(t *testing.T) {

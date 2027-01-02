@@ -10,8 +10,8 @@ import (
 	"time"
 
 	"github.com/behaviorengineering/gitvalet/pkg/gitexec"
-	"github.com/behaviorengineering/runnerconcierge/pkg/prompt"
-	"github.com/behaviorengineering/runnerconcierge/pkg/repair"
+	"github.com/xynova-engineering/runnerconcierge/pkg/prompt"
+	"github.com/xynova-engineering/runnerconcierge/pkg/repair"
 )
 
 func runRepairService(ctx context.Context, args []string, w io.Writer) int {

@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/prompt"
-	"github.com/behaviorengineering/runnerconcierge/pkg/state"
+	"github.com/xynova-engineering/runnerconcierge/pkg/prompt"
+	"github.com/xynova-engineering/runnerconcierge/pkg/state"
 )
 
 const runnerNameInputTitle = "Runner name (short label for this machine)"

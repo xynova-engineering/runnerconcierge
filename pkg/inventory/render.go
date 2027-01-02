@@ -6,7 +6,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/redact"
+	"github.com/xynova-engineering/runnerconcierge/pkg/redact"
 )
 
 func writef(w io.Writer, format string, args ...any) error {

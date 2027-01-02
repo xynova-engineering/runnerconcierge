@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
 )
 
 const listMemberProjectsOp = "gitlabrunner.ListMemberProjects"

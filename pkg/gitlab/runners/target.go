@@ -5,8 +5,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/inventory"
-	"github.com/behaviorengineering/runnerconcierge/pkg/service"
+	"github.com/xynova-engineering/runnerconcierge/pkg/inventory"
+	"github.com/xynova-engineering/runnerconcierge/pkg/service"
 )
 
 // TargetKind classifies a picker row.

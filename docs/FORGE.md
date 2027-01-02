@@ -2,7 +2,7 @@
 
 After the first push to `github.com/xynova-engineering/runnerconcierge`:
 
-The Go module path stays `github.com/behaviorengineering/runnerconcierge`. GitHub forwards that address to this repository.
+The Go module path stays `github.com/xynova-engineering/runnerconcierge`. GitHub forwards that address to this repository.
 
 1. Create the public repository (if not already created).
 2. Run **prepare-go-forge** for GitHub (`github-prepare-go-forge.sh xynova-engineering runnerconcierge`).

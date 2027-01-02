@@ -7,7 +7,7 @@ import (
 	"runtime"
 
 	"github.com/behaviorengineering/gitvalet/pkg/gitexec"
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
 )
 
 // EnsureSchedule installs the periodic docker cleanup helper on macOS and Windows.

@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/cliformat"
-	"github.com/behaviorengineering/runnerconcierge/pkg/service"
+	"github.com/xynova-engineering/runnerconcierge/pkg/cliformat"
+	"github.com/xynova-engineering/runnerconcierge/pkg/service"
 )
 
 func formatPickerLabel(t Target) string {

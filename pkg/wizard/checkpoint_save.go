@@ -3,8 +3,8 @@ package wizard
 import (
 	"strings"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
-	"github.com/behaviorengineering/runnerconcierge/pkg/state"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/runnerconcierge/pkg/state"
 )
 
 func (r *Runner) saveCheckpoint(cp *state.Checkpoint) error {

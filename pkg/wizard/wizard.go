@@ -10,17 +10,17 @@ import (
 	"time"
 
 	"github.com/behaviorengineering/gitvalet/pkg/gitexec"
-	"github.com/behaviorengineering/operatorconfig/pkg/operatorconfig"
-	"github.com/behaviorengineering/runnerconcierge/internal/config"
-	"github.com/behaviorengineering/runnerconcierge/pkg/cleanup"
-	"github.com/behaviorengineering/runnerconcierge/pkg/detect"
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
-	"github.com/behaviorengineering/runnerconcierge/pkg/gitlabrunner"
-	"github.com/behaviorengineering/runnerconcierge/pkg/install"
-	"github.com/behaviorengineering/runnerconcierge/pkg/preset"
-	"github.com/behaviorengineering/runnerconcierge/pkg/prompt"
-	"github.com/behaviorengineering/runnerconcierge/pkg/service"
-	"github.com/behaviorengineering/runnerconcierge/pkg/state"
+	"github.com/xynova-engineering/operatorconfig/pkg/operatorconfig"
+	"github.com/xynova-engineering/runnerconcierge/internal/config"
+	"github.com/xynova-engineering/runnerconcierge/pkg/cleanup"
+	"github.com/xynova-engineering/runnerconcierge/pkg/detect"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/runnerconcierge/pkg/gitlabrunner"
+	"github.com/xynova-engineering/runnerconcierge/pkg/install"
+	"github.com/xynova-engineering/runnerconcierge/pkg/preset"
+	"github.com/xynova-engineering/runnerconcierge/pkg/prompt"
+	"github.com/xynova-engineering/runnerconcierge/pkg/service"
+	"github.com/xynova-engineering/runnerconcierge/pkg/state"
 )
 
 // Options controls wizard execution.

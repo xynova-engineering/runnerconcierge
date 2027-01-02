@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/state"
+	"github.com/xynova-engineering/runnerconcierge/pkg/state"
 )
 
 func TestBeginFromStoredCheckpoint_archivesDone(t *testing.T) {

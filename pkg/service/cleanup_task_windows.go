@@ -6,7 +6,7 @@ import (
 	"context"
 
 	"github.com/behaviorengineering/gitvalet/pkg/gitexec"
-	"github.com/behaviorengineering/runnerconcierge/pkg/cleanup"
+	"github.com/xynova-engineering/runnerconcierge/pkg/cleanup"
 )
 
 func windowsCleanupTaskOwnership(ctx context.Context, exec gitexec.Exec) *Ownership {

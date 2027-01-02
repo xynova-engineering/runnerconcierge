@@ -6,8 +6,8 @@ import (
 	"time"
 
 	"github.com/behaviorengineering/gitvalet/pkg/gitexec"
-	gitlabrunners "github.com/behaviorengineering/runnerconcierge/pkg/gitlab/runners"
-	"github.com/behaviorengineering/runnerconcierge/pkg/prompt"
+	gitlabrunners "github.com/xynova-engineering/runnerconcierge/pkg/gitlab/runners"
+	"github.com/xynova-engineering/runnerconcierge/pkg/prompt"
 )
 
 func runGitLabRunners(ctx context.Context, stdout, stderr io.Writer, cfg gitlabrunners.Config) error {

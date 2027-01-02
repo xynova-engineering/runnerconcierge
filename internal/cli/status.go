@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/behaviorengineering/gitvalet/pkg/gitexec"
-	"github.com/behaviorengineering/runnerconcierge/pkg/inventory"
+	"github.com/xynova-engineering/runnerconcierge/pkg/inventory"
 )
 
 func runStatus(ctx context.Context, args []string, w io.Writer) int {

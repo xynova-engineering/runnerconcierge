@@ -3,8 +3,8 @@
 package fixture
 
 import (
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
-	"github.com/behaviorengineering/runnerconcierge/pkg/inventory"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/runnerconcierge/pkg/inventory"
 )
 
 func hasExpectedBlockingForFixture(rep *inventory.Report, configPath, serviceName string) bool {

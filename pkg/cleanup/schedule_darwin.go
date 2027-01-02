@@ -13,7 +13,7 @@ import (
 	"time"
 
 	"github.com/behaviorengineering/gitvalet/pkg/gitexec"
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
 )
 
 func platformInstallSchedule(ctx context.Context, exec gitexec.Exec, self string, interval time.Duration, allowYes bool, out io.Writer) error {

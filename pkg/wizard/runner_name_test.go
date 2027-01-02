@@ -3,7 +3,7 @@ package wizard
 import (
 	"testing"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/state"
+	"github.com/xynova-engineering/runnerconcierge/pkg/state"
 )
 
 func TestRunnerName_usesIdentity(t *testing.T) {

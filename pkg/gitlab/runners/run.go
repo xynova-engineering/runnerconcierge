@@ -8,13 +8,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/behaviorengineering/runnerconcierge/internal/config"
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
-	"github.com/behaviorengineering/runnerconcierge/pkg/gitlabrunner"
-	"github.com/behaviorengineering/runnerconcierge/pkg/inventory"
-	"github.com/behaviorengineering/runnerconcierge/pkg/prompt"
-	"github.com/behaviorengineering/runnerconcierge/pkg/repair"
-	"github.com/behaviorengineering/runnerconcierge/pkg/service"
+	"github.com/xynova-engineering/runnerconcierge/internal/config"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/runnerconcierge/pkg/gitlabrunner"
+	"github.com/xynova-engineering/runnerconcierge/pkg/inventory"
+	"github.com/xynova-engineering/runnerconcierge/pkg/prompt"
+	"github.com/xynova-engineering/runnerconcierge/pkg/repair"
+	"github.com/xynova-engineering/runnerconcierge/pkg/service"
 )
 
 // Run lists runners and performs the selected action.

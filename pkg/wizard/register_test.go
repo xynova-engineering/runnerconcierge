@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/behaviorengineering/operatorconfig/pkg/operatorconfig"
-	"github.com/behaviorengineering/runnerconcierge/internal/config"
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
-	"github.com/behaviorengineering/runnerconcierge/pkg/state"
+	"github.com/xynova-engineering/operatorconfig/pkg/operatorconfig"
+	"github.com/xynova-engineering/runnerconcierge/internal/config"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/runnerconcierge/pkg/state"
 )
 
 type registerRetryExec struct {

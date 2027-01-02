@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/gitlabrunner"
-	"github.com/behaviorengineering/runnerconcierge/pkg/service"
+	"github.com/xynova-engineering/runnerconcierge/pkg/gitlabrunner"
+	"github.com/xynova-engineering/runnerconcierge/pkg/service"
 )
 
 type recordExec struct {

@@ -3,7 +3,7 @@ package wizard
 import (
 	"strings"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/state"
+	"github.com/xynova-engineering/runnerconcierge/pkg/state"
 )
 
 func parentScopePath(opts Options, cp *state.Checkpoint) string {

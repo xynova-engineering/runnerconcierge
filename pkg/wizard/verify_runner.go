@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
-	"github.com/behaviorengineering/runnerconcierge/pkg/gitlabrunner"
-	"github.com/behaviorengineering/runnerconcierge/pkg/install"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/runnerconcierge/pkg/gitlabrunner"
+	"github.com/xynova-engineering/runnerconcierge/pkg/install"
 )
 
 const runnerOnlineVerifyTimeout = 2 * time.Minute

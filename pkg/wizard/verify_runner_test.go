@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/behaviorengineering/runnerconcierge/internal/config"
+	"github.com/xynova-engineering/runnerconcierge/internal/config"
 )
 
 type onlineVerifyExec struct{}

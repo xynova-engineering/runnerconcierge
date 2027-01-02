@@ -13,9 +13,9 @@ import (
 	"time"
 
 	"github.com/behaviorengineering/gitvalet/pkg/gitexec"
-	"github.com/behaviorengineering/runnerconcierge/internal/e2elive/fixture"
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
-	"github.com/behaviorengineering/runnerconcierge/pkg/inventory"
+	"github.com/xynova-engineering/runnerconcierge/internal/e2elive/fixture"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/runnerconcierge/pkg/inventory"
 )
 
 func TestObserveStatus(t *testing.T) {

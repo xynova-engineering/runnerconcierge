@@ -3,7 +3,7 @@ package wizard
 import (
 	"strings"
 
-	"github.com/behaviorengineering/runnerconcierge/pkg/errdefs"
+	"github.com/xynova-engineering/runnerconcierge/pkg/errdefs"
 )
 
 // RunnerIdentity builds the stable runner name: parent path, tag, and hostname.

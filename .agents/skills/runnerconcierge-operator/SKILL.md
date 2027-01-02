@@ -12,7 +12,7 @@ description: >-
 
 ## Start every task
 
-1. Follow [AGENTS.md](../../../AGENTS.md) wire-if-missing (BOOTSTRAP wire mode when IDE discovery links are absent), then confirm this checkout is `github.com/behaviorengineering/runnerconcierge` (`git rev-parse --show-toplevel`).
+1. Follow [AGENTS.md](../../../AGENTS.md) wire-if-missing (BOOTSTRAP wire mode when IDE discovery links are absent), then confirm this checkout is `github.com/xynova-engineering/runnerconcierge` (`git rev-parse --show-toplevel`).
 2. Build when needed: `go tool task build`.
 3. Prefer inspect commands before anything that stops, removes, or rebinds a unit.
 

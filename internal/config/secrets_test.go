@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/behaviorengineering/operatorconfig/pkg/operatorconfig"
+	"github.com/xynova-engineering/operatorconfig/pkg/operatorconfig"
 )
 
 func TestStoreLoadRunnerToken(t *testing.T) {
